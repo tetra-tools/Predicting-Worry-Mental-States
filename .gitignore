@@ -4,11 +4,20 @@ cached_data/
 predictions/
 checkpoints/
 logs/
+common_file.csv
 *.csv
 !external/roi_labels.csv
 *.pt
 *.npz
 *.ckpt
+
+# Outputs of the former analyses (up to commit fec80a4), still present in older copies
+results/
+R/
+visualization/
+wandb/
+lightning_logs/
+*.executed.ipynb
 
 # Python / editors / OS
 .venv/
