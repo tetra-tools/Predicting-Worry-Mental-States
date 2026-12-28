@@ -1,7 +1,4 @@
-from .TimeSeriesDataset import TimeSeriesDataset
 from .TimeSeriesDataModule import TimeSeriesDataModule
+from .TimeSeriesDataset import TimeSeriesDataset
 
-__all__ = [
-    "TimeSeriesDataset",
-    "TimeSeriesDataModule"
-]
+__all__ = ["TimeSeriesDataModule", "TimeSeriesDataset"]

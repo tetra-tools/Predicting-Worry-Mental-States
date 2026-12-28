@@ -1,16 +1,16 @@
-# External resources
+# Input regions
 
-| File | Used by | Content |
+`roi_labels.csv` lists the 481 regions expected by the model, in the order of its input columns.
+
+| Columns | Atlas | Regions |
 |---|---|---|
-| `schaeffer_subcortical_smith_templates.csv` | network analyses (`visualization/base.py`, `results_article.ipynb`) | 18 network templates (rows) × 481 ROIs (columns: 400 Schaefer-2018 parcels then 81 AAL3 subcortical regions, in the order of the time-series files) |
-| `schaefer400_7networks_centroids.csv` | `phase_protocol.py` (anatomical ROI sets) | label and centroid (MNI, mm) of the 400 Schaefer-2018 parcels (7 networks), in the order of the first 400 ROIs |
+| 1-400 | Schaefer-2018, 400 parcels, 7 networks ([CBIG](https://github.com/ThomasYeoLab/CBIG), MIT License) | cortex |
+| 401-481 | AAL3 ([GIN](https://www.gin.cnrs.fr/en/tools/aal/)) | subcortical regions, cerebellum, brainstem nuclei |
 
-`schaefer400_7networks_centroids.csv` is derived from
-`Schaefer2018_400Parcels_7Networks_order_FSLMNI152_2mm.Centroid_RAS.csv` of the CBIG repository
-(https://github.com/ThomasYeoLab/CBIG, `stable_projects/brain_parcellation/Schaefer2018_LocalGlobal`),
-Copyright (c) 2016 Computational Brain Imaging Group (CBIG), MIT License. Reference: Schaefer A,
-et al. Local-Global Parcellation of the Human Cerebral Cortex from Intrinsic Functional
-Connectivity MRI. Cereb Cortex 2018;28:3095-3114.
+`name` is the column name used in the project files, `label` the name of the region in its atlas.
 
-- `network_colors.csv`: label and colour of each of the 18 networks, shared by
-  `figure_networks_top9.png` (R/Article.Rmd) and the brain maps of `tools/render_network_maps.py`.
+The values of the AAL3 volume are not consecutive: extract each region with the index given by
+the XML file of the atlas, not with its position in the list.
+
+References: Schaefer A, et al. *Cereb Cortex* 2018;28:3095-3114. Rolls ET, et al. *NeuroImage*
+2020;206:116189.
