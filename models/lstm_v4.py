@@ -56,7 +56,7 @@ class LSTMClassifier(pl.LightningModule):
         gradient_clip_val: Stored for logging; clipping is applied by the Trainer.
         noise_min, noise_max, noise_duration, noise_scheduler: Input-mixing augmentation,
             see :meth:`get_noise_level` and :meth:`training_step`.
-        scheduler: ``'plateau'`` (ReduceLROnPlateau, published model) or ``'cosine'``.
+        scheduler: ``'cosine'`` (CosineAnnealingWarmRestarts, published model) or ``'plateau'``.
         cosine_annealing_T0, cosine_annealing_T_mult: Only used with ``scheduler='cosine'``.
         logger_type: Stored in the hyper-parameters only.
     """

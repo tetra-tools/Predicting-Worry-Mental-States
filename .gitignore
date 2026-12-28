@@ -1,28 +1,17 @@
-# Participant data and derived files: never commit
-common_file.csv
+# Participant data, predictions and trained models: never commit
+data/
 cached_data/
-results/
-*.npz
-*.pt
-*.csv
-!external/schaeffer_subcortical_smith_templates.csv
-!external/schaefer400_7networks_centroids.csv
-
-# Exports read by R/Article.Rmd and its figures
-R/data/
-R/data_previous/
-R/plots/
-R/Article.html
-R/Article_files/
-*.executed.ipynb
-
-# Model checkpoints and experiment tracking
+predictions/
 checkpoints/
-wandb/
-lightning_logs/
+logs/
+*.csv
+!external/roi_labels.csv
+*.pt
+*.npz
 *.ckpt
 
 # Python / editors / OS
+.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
