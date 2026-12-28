@@ -68,6 +68,8 @@ def load_run(path, tr=1.0):
 
 def predict(model, run, start=10):
     """Outputs of the network from second ``start`` to the end of the run."""
+    if not 0 <= start < len(run):
+        raise ValueError(f"The run lasts {len(run)} s: it has nothing to predict from second {start} (--start)")
     x = torch.tensor(run.iloc[start:].values, dtype=torch.float32).unsqueeze(0)
     model.eval()
     with torch.no_grad():

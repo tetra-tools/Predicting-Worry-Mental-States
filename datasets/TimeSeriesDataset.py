@@ -52,9 +52,9 @@ class TimeSeriesDataset(Dataset):
 
     @staticmethod
     def _find_files(base_dir):
-        """Time-series file of the first session of each participant (order of the file system)."""
+        """Time-series file of the first session of each participant, sorted by identifier."""
         files = []
-        for subject_dir in glob.glob(os.path.join(base_dir, PATTERN)):
+        for subject_dir in sorted(glob.glob(os.path.join(base_dir, PATTERN))):
             sessions = sorted(glob.glob(os.path.join(subject_dir, "8*")))
             if sessions and os.path.exists(os.path.join(sessions[0], FILE)):
                 files.append(os.path.join(sessions[0], FILE))
@@ -70,7 +70,9 @@ class TimeSeriesDataset(Dataset):
                 print(f"Skipped, missing values: {path}")
                 continue
             last_start = len(df) - self.window_timeserie
-            if last_start < 0:
+            if last_start <= TASK_START:
+                print(f"Skipped, {len(df)} s, too short for windows of {self.window_timeserie} s after second "
+                      f"{TASK_START}: {path}")
                 continue
             for _ in range(self.samples_per_file):
                 start = np.random.randint(TASK_START, last_start)
@@ -81,6 +83,8 @@ class TimeSeriesDataset(Dataset):
                     "file_path": path,
                     "start_idx": start,
                 })
+        if not samples:
+            raise ValueError("No window could be drawn: see the messages above")
         return samples
 
     def identifiers(self, idx):
