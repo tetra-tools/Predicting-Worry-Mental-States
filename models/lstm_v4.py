@@ -123,21 +123,18 @@ class LSTMClassifier(pl.LightningModule):
         self._init_weights()
 
     def _init_weights(self):
-        """Xavier (input-hidden) and orthogonal (hidden-hidden) init of the LSTM weights.
+        """Xavier uniform (input-hidden) and orthogonal (hidden-hidden) weights of the LSTMs, gain 0.8.
 
-        NB: the ``'linear'`` branch never matches because parameter names are e.g.
-        ``input_processing.0.weight`` (no ``'linear'`` in them), so the Linear layers keep
-        PyTorch's default initialisation. Left unchanged so that results are reproducible.
+        Every other parameter (Linear and LayerNorm layers, biases of the LSTMs) keeps PyTorch's
+        default initialisation, as in the published model. A branch that announced Xavier normal
+        weights (gain 0.7) for the Linear layers never ran: it was removed, which changes no weight.
         """
         for name, param in self.named_parameters():
-            if 'lstm' in name:
-                if 'weight_ih' in name:
-                    torch.nn.init.xavier_uniform_(param.data, gain=0.8)
-                elif 'weight_hh' in name:
-                    torch.nn.init.orthogonal_(param.data, gain=0.8)
-            elif 'linear' in name and 'weight' in name:
-                torch.nn.init.xavier_normal_(param.data, gain=0.7)
-        
+            if 'weight_ih' in name:
+                torch.nn.init.xavier_uniform_(param.data, gain=0.8)
+            elif 'weight_hh' in name:
+                torch.nn.init.orthogonal_(param.data, gain=0.8)
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # Features projection
         pred = self.input_processing(x)
