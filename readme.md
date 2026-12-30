@@ -91,6 +91,7 @@ The defaults are the settings stored in the published checkpoint:
 | Optimiser | AdamW, learning rate 5e-4, weight decay 0.2, gradient clipping 0.8 |
 | Schedule | cosine annealing with warm restarts every 5 epochs, minimum 1e-4 |
 | Regularisation | dropout 0.1; each window is mixed with another one of the batch, `x ← (x + λ·x_perm) / (1 + λ)`, with λ from 0.5 to 0 over 200 epochs |
+| Starting weights (read in the code, not stored in the checkpoint) | LSTM: Xavier uniform (input) and orthogonal (recurrent), gain 0.8; every other layer: PyTorch default |
 | Length | 250 epochs, no early stopping |
 
 Until commit `fec80a4`, this page and the training script gave other values (`plateau`
